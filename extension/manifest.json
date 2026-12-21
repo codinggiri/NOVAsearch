@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "NovaSearch AI",
+  "version": "1.0.0",
+  "description": "Hybrid AI Search Extension with Custom ML Fraud Detection.",
+  "icons": {
+    "16": "logoNOVA.png",
+    "32": "logoNOVA.png",
+    "48": "logoNOVA.png",
+    "128": "logoNOVA.png"
+  },
+  "action": {
+    "default_title": "Open NovaSearch AI",
+    "default_icon": {
+      "16": "logoNOVA.png",
+      "32": "logoNOVA.png",
+      "48": "logoNOVA.png",
+      "128": "logoNOVA.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "identity",
+    "identity.email",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "omnibox": {
+    "keyword": "ns"
+  }
+}

@@ -1,0 +1,49 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: novasearch-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  ml-service:
+    build: ./ml-service
+    container_name: novasearch-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SENDER_EMAIL=${SENDER_EMAIL}
+      - REDIS_HOST=${REDIS_HOST}
+    volumes:
+      - ./ml-service/data:/app/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: novasearch-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=${PORT}
+      - ML_SERVICE_URL=${ML_SERVICE_URL}
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+      - ml-service
+    restart: unless-stopped
+
+  workers:
+    build: ./workers
+    container_name: novasearch-workers
+    environment:
+      - REDIS_URL=${REDIS_URL}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SENDER_EMAIL=${SENDER_EMAIL}
+    depends_on:
+      - redis
+    restart: unless-stopped

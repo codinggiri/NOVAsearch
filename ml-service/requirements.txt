@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+joblib
+pandas
+scikit-learn
+xgboost
+ddgs
+redis
+python-multipart
+pillow
+pytesseract

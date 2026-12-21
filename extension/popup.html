@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaSearch AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @property --glow-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rotateGlow {
+      from { --glow-angle: 0deg; }
+      to   { --glow-angle: 360deg; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #080d1a;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% -20%, rgba(14, 165, 233, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 90% 10%, rgba(16, 185, 129, 0.10), transparent 65%);
+      color: #f8fafc;
+      padding: 16px;
+    }
+
+    /* Header: Rotating Nova Logo + Safe/Risk Badge */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .nav-logo-ring {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      isolation: isolate;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-logo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--glow-angle),
+        rgba(14, 165, 233, 0.85),
+        rgba(16, 185, 129, 0.85),
+        rgba(56, 189, 248, 0.85),
+        rgba(14, 165, 233, 0.15),
+        rgba(14, 165, 233, 0.85)
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rotateGlow 3.2s linear infinite;
+      pointer-events: none;
+    }
+
+    .nav-logo-icon {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .nav-brand-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0.92;
+      letter-spacing: 0.3px;
+    }
+
+    /* Clean Safe / Risk Badge */
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+
+    .badge.risk {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* White Pill Search Bar */
+    .input-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 3px 6px 3px 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .input-group:hover,
+    .input-group:focus-within {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow:
+        0 0 0 2px rgba(56, 189, 248, 0.32),
+        0 0 12px rgba(16, 185, 129, 0.18);
+    }
+
+    .input-group input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #0f172a;
+      padding: 7px 6px;
+      font-size: 13px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .input-group input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    .inner-icon-btn {
+      background: transparent;
+      border: none;
+      color: #1e293b;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .inner-icon-btn:hover {
+      background: #e2e8f0;
+      color: #0284c7;
+    }
+
+    .inner-icon-btn.listening {
+      background: rgba(239, 68, 68, 0.18);
+      color: #ef4444;
+      animation: pulse 1s infinite;
+    }
+
+    .go-btn {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      border: none;
+      padding: 0 15px;
+      height: 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.30);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .go-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Frosted Glass Suggestions Dropdown */
+    .suggestions {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: rgba(30, 41, 59, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.40);
+    }
+
+    .suggestions.active {
+      display: block;
+    }
+
+    .suggestion-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #f1f5f9;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      transition: background 0.15s ease;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .src-tag {
+      font-size: 10.5px;
+      color: #94a3b8;
+      background: none;
+      padding: 0;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 10px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-container">
+      <span class="nav-logo-ring">
+        <svg class="nav-logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10.5" cy="10.5" r="7" stroke="#ffffff" stroke-width="2.2"/>
+          <path d="M16 16L21 21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10.5 6.5L11.6 9.4L14.5 10.5L11.6 11.6L10.5 14.5L9.4 11.6L6.5 10.5L9.4 9.4L10.5 6.5Z" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span class="nav-brand-text">NOVAsearch</span>
+    </div>
+    <span id="statusBadge" class="badge">Safe</span>
+  </div>
+
+  <div class="search-wrapper">
+    <form id="searchForm" class="search-box" autocomplete="off">
+      <div class="input-group">
+        <!-- Left: Image Upload -->
+        <input type="file" id="imageInput" accept="image/*" style="display: none;" />
+        <button type="button" id="cameraBtn" class="inner-icon-btn" title="Search by Image">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="17.5" cy="17.5" r="1" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <!-- Center: Search Input -->
+        <input type="text" id="searchInput" placeholder="Search web, voice, or image..." autofocus />
+
+        <!-- Right: Voice Search -->
+        <button type="button" id="micBtn" class="inner-icon-btn" title="Voice Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+          </svg>
+        </button>
+      </div>
+      <button type="submit" class="go-btn">Go</button>
+    </form>
+    <div id="suggestions" class="suggestions"></div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Secrets & Env
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Local DB / Data
+ml-service/data/*.db
+ml-service/data/*.sqlite*
+
+# OS / Editor
+.DS_Store
+.vscode/
