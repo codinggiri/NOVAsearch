@@ -1,4 +1,8 @@
 const API_BASE = "https://novasearch-gateway.onrender.com";
+const navEntry = performance.getEntriesByType("navigation")[0];
+if (navEntry && navEntry.type === "reload" && window.location.search) {
+  window.location.replace("index.html");
+}
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
 const suggestionsBox = document.getElementById("suggestions");
