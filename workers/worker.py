@@ -5,6 +5,8 @@ import smtplib
 import redis  # type: ignore
 from email.message import EmailMessage
 from datetime import datetime, timezone, timedelta
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 QUEUE_NAME = "novasearch:jobs"
@@ -16,7 +18,14 @@ SMTP_PASS = os.getenv("SMTP_PASS", "").strip()
 SENDER_EMAIL = os.getenv("SENDER_EMAIL", SMTP_USER or "alerts@novasearch.local")
 
 IST = timezone(timedelta(hours=5, minutes=30))
-r = redis.from_url(REDIS_URL, decode_responses=True)
+r = redis.from_url(
+    REDIS_URL,
+    decode_responses=True,
+    socket_timeout=None,
+    socket_connect_timeout=10,
+    socket_keepalive=True,
+    retry_on_timeout=True
+)
 
 
 def send_alert_email(to_email: str, query: str, url: str, risk_percent: float):
@@ -95,7 +104,23 @@ def process_job(job: dict):
         print(f"[WORKER] Unknown job type: {job.get('type')}", flush=True)
 
 
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"NovaSearch Worker OK")
+
+    def log_message(self, format, *args):
+        return  # logs clean rakhne ke liye
+
+
+def start_health_server():
+    port = int(os.getenv("PORT", "10000"))
+    HTTPServer(("0.0.0.0", port), HealthHandler).serve_forever()
+
+
 def main():
+    threading.Thread(target=start_health_server, daemon=True).start()
     print(f"[WORKER] Started listening on queue '{QUEUE_NAME}'...", flush=True)
     while True:
         try:
@@ -103,6 +128,8 @@ def main():
             if item:
                 _, raw_job = item
                 process_job(json.loads(raw_job))
+        except redis.TimeoutError:
+            continue
         except Exception as e:
             print(f"[WORKER ERROR] {e}", flush=True)
             time.sleep(2)
