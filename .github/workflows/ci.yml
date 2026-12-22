@@ -1,0 +1,23 @@
+name: NovaSearch CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-docker-services:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build API Gateway image
+        run: docker build -t novasearch-api-gateway ./api-gateway
+
+      - name: Build ML Service image
+        run: docker build -t novasearch-ml-service ./ml-service
+
+      - name: Build Worker image
+        run: docker build -t novasearch-workers ./workers

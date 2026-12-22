@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workers
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workers
+  template:
+    metadata:
+      labels:
+        app: workers
+    spec:
+      containers:
+        - name: workers
+          image: novasearch-workers:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: REDIS_URL
+              value: "redis://redis:6379/0"
+            - name: SMTP_USER
+              valueFrom:
+                secretKeyRef:
+                  name: novasearch-secrets
+                  key: SMTP_USER
+            - name: SMTP_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: novasearch-secrets
+                  key: SMTP_PASS
+            - name: SENDER_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: novasearch-secrets
+                  key: SENDER_EMAIL
