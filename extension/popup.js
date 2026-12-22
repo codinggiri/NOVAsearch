@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://novasearch-ml-service.onrender.com";
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
 const suggestionsBox = document.getElementById("suggestions");
