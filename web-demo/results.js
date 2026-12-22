@@ -15,6 +15,13 @@ const mode = params.get("mode") || "web";
 const initialQuery = params.get("q") || "";
 searchInput.value = initialQuery;
 
+window.addEventListener("pageshow", () => {
+  const p = new URLSearchParams(window.location.search);
+  if (!p.get("q")) {
+    searchInput.value = "";
+  }
+});
+
 let debounceTimer = null;
 
 function saveSearchTimestamp(q) {
@@ -283,7 +290,7 @@ async function checkSemanticHistory(q) {
     const bar = document.createElement("div");
     bar.style.cssText = "font-size:12px;color:#94a3b8;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;";
     bar.innerHTML = `<span>Related history:</span>` + matches.slice(0, 3).map(
-      (m) => `<a href="results.html?q=${encodeURIComponent(m.query)}" style="color:#7dd3fc;background:#1e293b;border:1px solid #334155;padding:2px 9px;border-radius:999px;text-decoration:none;">${m.query}</a>`
+      (m) => `<a href="index.html?q=${encodeURIComponent(m.query)}" style="color:#7dd3fc;background:#1e293b;border:1px solid #334155;padding:2px 9px;border-radius:999px;text-decoration:none;">${m.query}</a>`
     ).join("");
     resultsDiv.prepend(bar);
   } catch {}
@@ -677,7 +684,10 @@ async function runSearch(q) {
 
   const t0 = performance.now();
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000); // 8s timeout
+  const timeoutId = setTimeout(() => controller.abort(), 45000); // 45s timeout
+  resultsDiv.innerHTML = "";
+  triggerDangerWebhook(q, data.results || []);
+  checkSemanticHistory(q);
 
   try {
     const resp = await fetch(`${API_BASE}/search?q=${encodeURIComponent(q)}`, {

@@ -5,747 +5,957 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NovaSearch AI</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    /* body { background: #0b1120; color: #f8fafc; min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #080d1a !important;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(14, 165, 233, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(16, 185, 129, 0.08), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 10% 80%, rgba(56, 189, 248, 0.06), transparent 70%) !important;
+      background-attachment: fixed !important;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Premium Frosted-Glass Navbar */
     header {
-      display: flex; align-items: center; gap: 20px; padding: 18px 40px;
-      border-bottom: 1px solid #1e293b; background: #0f172a; position: sticky; top: 0; z-index: 50;
-    } */
-   /* Premium Logo Container (Icon Ring + Text) */
-  .logo-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  /* Circular Wrapper for Rotating Gradient Border */
-  .nav-logo-ring {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    padding: 3px;
-    background: rgba(15, 23, 42, 0.7);
-    isolation: isolate;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  /* Rotating Cyan-Emerald Gradient Border (Same as Result Cards) */
-  .nav-logo-ring::before {
-    content: "";
-    position: absolute;
-    inset: -1.5px;
-    border-radius: 50%;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--glow-angle),
-      rgba(14, 165, 233, 0.85),
-      rgba(16, 185, 129, 0.85),
-      rgba(56, 189, 248, 0.85),
-      rgba(14, 165, 233, 0.15),
-      rgba(14, 165, 233, 0.85)
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  /* Logo Icon inside Ring */
-  .nav-logo-icon {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
-    display: block;
-    transition: transform 0.25s ease;
-  }
-
-  /* Brand Text */
-  .nav-brand-text {
-    font-size: 26px;
-    font-weight: 800;
-    color: #ffffff;
-    opacity: 0.88;
-    letter-spacing: 0.4px;
-    font-family: system-ui, -apple-system, sans-serif;
-    transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
-  }
-
-  /* Hover: Ring glows & rotates + gently shifts toward text */
-  .logo-container:hover .nav-logo-ring {
-    transform: translateX(3px);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.28), 0 0 20px rgba(16, 185, 129, 0.18);
-  }
-  .logo-container:hover .nav-logo-ring::before {
-    opacity: 0.9;
-    animation: rotateGlow 3s linear infinite;
-  }
-  .logo-container:hover .nav-brand-text {
-    opacity: 1;
-    transform: translateX(2px);
-    color: #f0f9ff;
-  }
-    .search-wrapper { position: relative; flex: 1; max-width: 640px; }
-    .search-form { display: flex; gap: 8px; align-items: center; }
-
-    /* Unified input container with icons inside */
-    /* .input-group {
-      flex: 1; display: flex; align-items: center;
-      background: #1e293b; border: 1px solid #334155; border-radius: 999px;
-      padding: 4px 8px; transition: border-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 40px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
     }
-    .input-group:focus-within { border-color: #38bdf8; }
-    .input-group input[type="text"] {
-      flex: 1; background: transparent; border: none; color: #f8fafc;
-      padding: 8px 10px; font-size: 14px; outline: none; min-width: 0;
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
     }
+
+    .nav-logo-ring {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.7);
+      isolation: isolate;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-logo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--glow-angle),
+        rgba(14, 165, 233, 0.85),
+        rgba(16, 185, 129, 0.85),
+        rgba(56, 189, 248, 0.85),
+        rgba(14, 165, 233, 0.15),
+        rgba(14, 165, 233, 0.85)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .nav-logo-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-brand-text {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0.9;
+      letter-spacing: 0.4px;
+      transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .logo-container:hover .nav-logo-ring {
+      transform: translateX(3px);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.28), 0 0 20px rgba(16, 185, 129, 0.18);
+    }
+    .logo-container:hover .nav-logo-ring::before {
+      opacity: 0.9;
+      animation: rotateGlow 3s linear infinite;
+    }
+    .logo-container:hover .nav-brand-text {
+      opacity: 1;
+      transform: translateX(2px);
+      color: #f0f9ff;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .input-group {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 4px 8px 4px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .input-group:hover,
+    .input-group:focus-within {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow:
+        0 0 0 2px rgba(56, 189, 248, 0.35),
+        0 0 12px rgba(16, 185, 129, 0.20),
+        0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    #searchInput {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      color: #0f172a;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      padding: 8px 6px;
+    }
+
+    #searchInput::placeholder {
+      color: #64748b;
+    }
+
     .inner-icon-btn {
-      background: transparent; border: none; color: #cbd5e1;
-      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
-      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: #1e293b;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      padding: 0;
     }
-    .inner-icon-btn:hover { background: #334155; color: #fff; } */
+
+    .inner-icon-btn:hover {
+      background: #e2e8f0;
+      color: #0a66c2;
+    }
+
     .inner-icon-btn.listening {
-      background: rgba(239, 68, 68, 0.25); color: #f87171;
+      background: rgba(239, 68, 68, 0.25);
+      color: #dc2626;
       animation: pulse 1s infinite;
     }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.12); }
     }
 
-    .search-form button[type="submit"] {
-      background: #0284c7; color: #fff; border: none; padding: 11px 22px;
-      border-radius: 999px; font-weight: 600; cursor: pointer;
+    .ai-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #0b1120;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-left: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    /* .search-form button[type="submit"]:hover { background: #0369a1; } */
 
-    /* Light, Translucent Theme-Matched Suggestions Dropdown */
-  .suggestions-dropdown {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    right: 105px;
-    background: rgba(30, 41, 59, 0.97) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 163, 184, 0.25) !important;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    z-index: 9999;
-  }
-  .suggestions-dropdown.active {
-    display: block;
-  }
-  .suggestion-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    cursor: pointer;
-    font-size: 14px;
-    color: #f1f5f9 !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
-    transition: background 0.15s ease;
-  }
-  .suggestion-item:last-child {
-    border-bottom: none !important;
-  }
-  .suggestion-item:hover {
-    background: rgba(56, 189, 248, 0.14) !important;
-  }
-  .suggestion-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .sug-icon {
-    width: 16px;
-    height: 16px;
-    color: #94a3b8;
-    flex-shrink: 0;
-  }
-  .suggestion-item:hover .sug-icon {
-    color: #38bdf8;
-  }
-    /* .source-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
-    .source-history { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-    .source-web { background: rgba(148, 163, 184, 0.15); color: #94a3b8; } */
+    .ai-mode-pill:hover,
+    .ai-mode-pill.active {
+      background: #dbeafe;
+      border-color: #38bdf8;
+      color: #0a66c2;
+    }
 
-    main { max-width: 900px; margin: 28px auto; padding: 0 20px; }
-    .meta { color: #94a3b8; font-size: 13px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .color-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; font-size: 12px; }
-    .color-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+    .ai-mode-pill svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .search-form button[type="submit"] {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .search-form button[type="submit"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+      filter: brightness(1.08);
+    }
+
+    /* Suggestions Dropdown */
+    .suggestions-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: rgba(30, 41, 59, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 9999;
+    }
+
+    .suggestions-dropdown.active {
+      display: block;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #f1f5f9;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      transition: background 0.15s ease;
+      gap: 10px;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .suggestion-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sug-icon {
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .suggestion-item:hover .sug-icon {
+      color: #38bdf8;
+    }
+
+    .time-ago-text {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Area */
+    main {
+      max-width: 900px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+      flex: 1;
+    }
+
+    /* About NovaSearch Hero (visible when no search query) */
+    .home-intro {
+      padding: 36px 0 12px;
+      text-align: center;
+    }
+
+    .home-intro h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 80%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .home-intro p.home-subtitle {
+      font-size: 15.5px;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      text-align: left;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* Meta & Results */
+    .meta {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 12px;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    @property --glow-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rotateGlow {
+      from { --glow-angle: 0deg; }
+      to   { --glow-angle: 360deg; }
+    }
+
+    .card,
+    .img-card {
+      position: relative;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      isolation: isolate;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
 
     .card {
-      background: transparent; border: none; border-bottom: 1px solid rgba(148, 163, 184, 0.14); border-radius: 12px;
-      padding: 16px 20px; margin-bottom: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-    .card a { color: #8ab4f8; font-size: 20px; font-weight: 400; text-decoration: none; }
-    .card a:hover { text-decoration: underline; }
-    .url { color: #94a3b8; font-size: 12px; margin-bottom: 6px; word-break: break-all; }
-    .snippet { color: #bdc1c6; font-size: 14px; line-height: 1.58; display: -webkit-box; -webkit-line-clamp: 2;line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .card::before,
+    .img-card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 13px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--glow-angle),
+        rgba(14, 165, 233, 0.75),
+        rgba(16, 185, 129, 0.75),
+        rgba(56, 189, 248, 0.75),
+        rgba(14, 165, 233, 0.15),
+        rgba(14, 165, 233, 0.75)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card:hover,
+    .img-card:hover {
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18), 0 0 24px rgba(16, 185, 129, 0.10);
+    }
+
+    .card:hover::before,
+    .img-card:hover::before {
+      opacity: 0.75;
+      animation: rotateGlow 3.2s linear infinite;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card a {
+      color: #8ab4f8;
+      font-size: 19px;
+      font-weight: 500;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .url {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .snippet {
+      color: #bdc1c6;
+      font-size: 14px;
+      line-height: 1.58;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
     .image-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
     }
-    .img-card {
-      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .img-card img { width: 100%; height: 150px; object-fit: cover; background: #0f172a; }
-    .img-card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .img-card-title { color: #38bdf8; font-size: 13px; font-weight: 600; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2;line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .img-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
 
+    .img-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #0f172a;
+    }
+
+    .img-card-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .img-card-title {
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .img-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
 
     /* AI Summary (Local TF-IDF RAG) Card */
     .rag-card {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.08));
       border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px; padding: 16px 20px; margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+      overflow: hidden;
     }
-    .rag-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .rag-title { font-size: 13px; font-weight: 700; color: #38bdf8; }
-    .rag-badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
-    .rag-text { font-size: 13.5px; line-height: 1.55; color: #e2e8f0; margin-bottom: 10px; }
-    .rag-sources { display: flex; flex-wrap: wrap; gap: 6px; }
-    .rag-src-pill {
-      font-size: 11px; color: #bae6fd; background: rgba(15, 23, 42, 0.65);
-      border: 1px solid #334155; padding: 2px 8px; border-radius: 999px; text-decoration: none;
-    }
-    .rag-src-pill:hover { border-color: #38bdf8; color: #fff; }
 
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .rag-card.typing-active {
+      background: linear-gradient(
+        120deg,
+        rgba(14, 165, 233, 0.14),
+        rgba(16, 185, 129, 0.12),
+        rgba(56, 189, 248, 0.20),
+        rgba(14, 165, 233, 0.14)
+      );
+      background-size: 300% 300%;
+      animation: ragGradientShift 3.5s ease infinite;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    @keyframes ragGradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rag-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .rag-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .rag-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .rag-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rag-src-pill {
+      font-size: 11px;
+      color: #bae6fd;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .rag-src-pill:hover {
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #38bdf8;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blinkCursor 0.8s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .SAFE { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .WARNING { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .DANGER { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
     .UNKNOWN { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
 
+    /* Center Loading & Error State */
+    .ns-state-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 45vh;
+      padding: 32px 20px;
+      animation: nsFadeIn 0.25s ease;
+    }
 
-    /* NOVAsearch Modern Footer */
-  .novasearch-footer {
-    text-align: center;
-    /* baaki tumhari existing lines yahi rehne do */
-  }
-  .footer-brand {
-    font-size: 28px;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
-  }
-  .footer-tagline {
-    font-size: 14px;
-    color: #94a3b8;
-    margin: 0 0 32px 0;
-  }
-  .footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-  }
-  .footer-links a {
-    color: #cbd5e1;
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-  }
-  .footer-links a:hover {
-    color: #38bdf8;
-  }
-  .linkedin-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background-color: #0a66c2;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 22px;
-    border-radius: 50px;
-    margin-bottom: 12px;
-    transition: background-color 0.2s, transform 0.1s;
-    box-shadow: 0 4px 12px rgba(10, 102, 194, 0.25);
-  }
-  .linkedin-btn:hover {
-    background-color: #004182;
-    transform: translateY(-1px);
-  }
-  .linkedin-icon {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-  }
-  .developer-credit {
-    font-size: 11.5px;
-    color: #64748b;
-    margin: 0 0 28px 0;
-  }
-  .developer-credit a {
-    color: #38bdf8;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .developer-credit a:hover {
-    text-decoration: underline;
-  }
-  .footer-divider {
-    border: none;
-    border-top: 1px solid #1e293b;
-    margin: 0 auto 20px auto;
-    max-width: 1200px;
-  }
-  .footer-bottom {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    color: #64748b;
-    font-size: 13px;
-    flex-wrap: wrap;
-  }
-  .secure-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid #334155;
-    border-radius: 20px;
-    padding: 3px 10px;
-    font-size: 11px;
-    color: #94a3b8;
-  }
+    @keyframes nsFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-  /* Top Left Logo — Footer jaisa style, thodi kam opacity */
-  /* .brand, header .logo, header h1, header a.logo {
-    font-size: 28px !important;
-    font-weight: 800 !important;
-    color: #ffffff !important;
-    opacity: 0.85;
-    letter-spacing: 0.5px;
-    font-family: system-ui, -apple-system, sans-serif;
-    text-decoration: none;
-  } */
+    .ns-loader-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
 
-  /* White Pill Search Bar */
-  .input-group {
-    display: flex;
-    align-items: center;
-    background: #ffffff !important;
-    border: 1.5px solid #e2e8f0 !important;
-    border-radius: 999px !important;
-    padding: 4px 8px 4px 16px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  }
+    .ns-loader-svg {
+      width: 64px;
+      height: 64px;
+      transform-origin: 43% 43%;
+      animation: nsRotateHandle 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+    }
 
-  #searchInput {
-    flex: 1;
-    background: transparent !important;
-    color: #0f172a !important;
-    border: none !important;
-    outline: none !important;
-    font-size: 15px !important;
-    padding: 8px 10px !important;
-  }
-  #searchInput::placeholder {
-    color: #64748b !important;
-  }
+    @keyframes nsRotateHandle {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-  /* Right-side Icons inside White Bar (Mic + Camera + AI Mode) */
-  .inner-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border: none;
-    background: transparent;
-    color: #1e293b;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-    padding: 0;
-  }
-  .inner-icon-btn:hover {
-    background: #e2e8f0;
-    color: #0a66c2;
-  }
+    .ns-loader-text {
+      font-size: 14px;
+      color: #94a3b8;
+      letter-spacing: 0.2px;
+    }
 
-  /* AI Mode Pill Button (matched to NovaSearch theme) */
-  .ai-mode-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #eff6ff;
-    color: #0b1120;
-    border: 1px solid #bfdbfe;
-    border-radius: 999px;
-    padding: 6px 14px;
-    margin-left: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-    white-space: nowrap;
-  }
-  .ai-mode-pill:hover {
-    background: #dbeafe;
-    border-color: #38bdf8;
-    color: #0a66c2;
-  }
-  .ai-mode-pill svg {
-    width: 15px;
-    height: 15px;
-    stroke: currentColor;
-  }
+    .ns-error-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #f43f5e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
 
-  /* AI Summary Animated Gradient Background (while typing) */
-  .rag-card.typing-active {
-    background: linear-gradient(
-      120deg,
-      rgba(14, 165, 233, 0.14),
-      rgba(16, 185, 129, 0.12),
-      rgba(56, 189, 248, 0.20),
-      rgba(14, 165, 233, 0.14)
-    ) !important;
-    background-size: 300% 300% !important;
-    animation: ragGradientShift 3.5s ease infinite !important;
-    border-color: rgba(56, 189, 248, 0.55) !important;
-  }
+    .ns-error-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
 
-  @keyframes ragGradientShift {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
+    .ns-error-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 420px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
 
-  /* Smoothly expand box as text types */
-  .rag-card {
-    transition: all 0.25s ease;
-    overflow: hidden;
-  }
+    .ns-retry-btn {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
 
-  /* Blinking cursor while typing */
-  .typing-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1em;
-    background: #38bdf8;
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    animation: blinkCursor 0.8s steps(1) infinite;
-  }
+    .ns-retry-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
 
-  @keyframes blinkCursor {
-    50% { opacity: 0; }
-  }
+    /* Footer pinned to bottom */
+    .novasearch-footer {
+      position: relative;
+      margin-top: auto;
+      text-align: center;
+      padding: 44px 24px 32px;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 13, 26, 0) 0%,
+        rgba(8, 13, 26, 0.55) 45%,
+        rgba(15, 23, 42, 0.78) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
 
-  /* Active state for AI Mode button */
-  .ai-mode-pill.active {
-    background: #dbeafe !important;
-    border-color: #38bdf8 !important;
-    color: #0a66c2 !important;
-  }
-  /* Animated Rotating Glow Border on Result Cards & Search Bar (Hover) */
-  /* Subtle Animated Border Glow on Result Cards (Zero Flicker) */
-  @property --glow-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-  }
+    .novasearch-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(56, 189, 248, 0.35),
+        rgba(16, 185, 129, 0.28),
+        rgba(56, 189, 248, 0.35),
+        transparent
+      );
+      pointer-events: none;
+    }
 
-  @keyframes rotateGlow {
-    from { --glow-angle: 0deg; }
-    to   { --glow-angle: 360deg; }
-  }
+    .footer-brand {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
 
-  .card,
-  .img-card {
-    position: relative;
-    background: #1e293b;
-    isolation: isolate;
-    transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
+    .footer-tagline {
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 0 0 24px 0;
+    }
 
-  /* Crisp thin rotating border only (no bleed inside card) */
-  .card::before,
-  .img-card::before {
-    content: "";
-    position: absolute;
-    inset: -1.5px;
-    border-radius: 13px;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--glow-angle),
-      rgba(14, 165, 233, 0.75),
-      rgba(16, 185, 129, 0.75),
-      rgba(56, 189, 248, 0.75),
-      rgba(14, 165, 233, 0.15),
-      rgba(14, 165, 233, 0.75)
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-    z-index: 2;
-  }
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #0a66c2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(10, 102, 194, 0.25);
+    }
 
-  .card:hover,
-  .img-card:hover {
-    border-color: transparent;
-    transform: translateY(-1px);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.18), 0 0 24px rgba(16, 185, 129, 0.10);
-  }
+    .linkedin-btn:hover {
+      background-color: #004182;
+      transform: translateY(-1px);
+    }
 
-  .card:hover::before,
-  .img-card:hover::before {
-    opacity: 0.75;
-    animation: rotateGlow 3.2s linear infinite;
-  }
+    .linkedin-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
 
-  /* Subtle glow on White Search Bar hover/focus */
-  .input-group {
-    position: relative;
-    transition: box-shadow 0.25s ease, border-color 0.25s ease !important;
-  }
+    .developer-credit {
+      font-size: 11.5px;
+      color: #64748b;
+      margin: 0 0 20px 0;
+    }
 
-  .input-group:hover,
-  .input-group:focus-within {
-    border-color: rgba(56, 189, 248, 0.65) !important;
-    box-shadow:
-      0 0 0 2px rgba(56, 189, 248, 0.35),
-      0 0 12px rgba(16, 185, 129, 0.20),
-      0 4px 16px rgba(0, 0, 0, 0.25) !important;
-  }
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #1e293b;
+      margin: 0 auto 18px auto;
+      max-width: 1200px;
+    }
 
-  /* Plain muted time-ago text (no pill/bar) */
-  .time-ago-text {
-    font-size: 11.5px;
-    color: #94a3b8;
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    white-space: nowrap;
-  }
-/* Premium Ambient Mesh Background for Entire Page */
-  body {
-    background-color: #080d1a !important;
-    background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(14, 165, 233, 0.14), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(16, 185, 129, 0.08), transparent 65%),
-      radial-gradient(ellipse 45% 40% at 10% 80%, rgba(56, 189, 248, 0.06), transparent 70%) !important;
-    background-attachment: fixed !important;
-    color: #f8fafc;
-    min-height: 100vh;
-  }
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
 
-  /* Premium Frosted-Glass Navbar */
-  header {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 16px 40px !important;
-    background: rgba(15, 23, 42, 0.65) !important;
-    backdrop-filter: blur(18px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28) !important;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
+    /* Responsive Rules (Tablet & Mobile) */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 16px;
+      }
 
-  /* Match Footer background seamlessly to new deep canvas */
-  .novasearch-footer {
-    background: transparent !important;
-    border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
-  }
+      .logo-container {
+        justify-content: center;
+      }
 
-  /* Slightly refine Search Submit button to feel crisp & premium */
-  .search-form button[type="submit"] {
-    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.30);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  }
-  .search-form button[type="submit"]:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
-    filter: brightness(1.08);
-  }
-/* Smooth native scrolling across the page */
-  html {
-    scroll-behavior: smooth;
-  }
+      .search-wrapper {
+        max-width: 100%;
+      }
 
-  /* Give results comfortable breathing room before footer */
-  /* #results,
-  .results-container, */
-  main {
-    padding-bottom: 48px;
-  }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
 
-  /* Smooth gradient fade transition from results into footer */
-  .novasearch-footer {
-    position: relative;
-    margin-top: 24px !important;
-    padding: 56px 24px 36px !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(8, 13, 26, 0) 0%,
-      rgba(8, 13, 26, 0.55) 45%,
-      rgba(15, 23, 42, 0.78) 100%
-    ) !important;
-    border-top: none !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
+      .home-intro h1 {
+        font-size: 28px;
+      }
 
-  /* Soft glowing fading hairline instead of a harsh full-width line */
-  .novasearch-footer::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(56, 189, 248, 0.35),
-      rgba(16, 185, 129, 0.28),
-      rgba(56, 189, 248, 0.35),
-      transparent
-    );
-    pointer-events: none;
-  }
-/* Center Logo Loading & Error State */
-  .ns-state-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-height: 55vh;
-    padding: 32px 20px;
-    animation: nsFadeIn 0.25s ease;
-  }
+      main {
+        margin: 18px auto;
+        padding: 0 14px 36px;
+      }
+    }
 
-  @keyframes nsFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+    @media (max-width: 480px) {
+      .nav-brand-text {
+        font-size: 20px;
+      }
 
-  .ns-loader-wrap {
-    position: relative;
-    width: 76px;
-    height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-  }
+      .search-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
 
-  /* Magnifying glass SVG fixed at center, subtle handle/orbit rotation */
-  .ns-loader-svg {
-    width: 64px;
-    height: 64px;
-    transform-origin: 43% 43%; /* Lens center fix rahega, handle ghoomega */
-    animation: nsRotateHandle 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
-  }
+      .search-form button[type="submit"] {
+        width: 100%;
+        padding: 10px 18px;
+      }
 
-  @keyframes nsRotateHandle {
-    0%   { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
+      .input-group {
+        padding: 4px 6px 4px 12px;
+      }
 
-  .ns-loader-text {
-    font-size: 14px;
-    color: #94a3b8;
-    letter-spacing: 0.2px;
-  }
+      #searchInput {
+        font-size: 14px;
+      }
 
-  /* Error State (shown after logo fades out) */
-  .ns-error-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: rgba(244, 63, 94, 0.14);
-    border: 1px solid rgba(244, 63, 94, 0.35);
-    color: #f43f5e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
+      .ai-mode-pill span {
+        display: none;
+      }
 
-  .ns-error-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #f8fafc;
-    margin-bottom: 6px;
-  }
+      .ai-mode-pill {
+        padding: 6px 8px;
+      }
 
-  .ns-error-desc {
-    font-size: 14px;
-    color: #94a3b8;
-    max-width: 420px;
-    line-height: 1.5;
-    margin-bottom: 18px;
-  }
+      .card {
+        padding: 14px 14px;
+      }
 
-  .ns-retry-btn {
-    background: linear-gradient(135deg, #0ea5e9, #0284c7);
-    color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    padding: 9px 22px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
-    transition: transform 0.15s ease, filter 0.2s ease;
-  }
-
-  .ns-retry-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.08);
-  }
+      .card a {
+        font-size: 16.5px;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <a href="#" class="logo-container">
-     <span class="nav-logo-ring">
+    <a href="index.html" class="logo-container">
+      <span class="nav-logo-ring">
         <svg class="nav-logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="10.5" cy="10.5" r="7" stroke="#ffffff" stroke-width="2.2"/>
           <path d="M16 16L21 21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
@@ -754,15 +964,13 @@
       </span>
       <span class="nav-brand-text">NOVAsearch</span>
     </a>
+
     <div class="search-wrapper">
       <form id="searchForm" class="search-form" autocomplete="off">
         <div class="input-group">
           <input type="file" id="imageInput" accept="image/*" style="display: none;" />
+          <input type="text" id="searchInput" placeholder="Search securely or paste a URL..." />
 
-          <!-- Left: Search Input -->
-          <input type="text" id="searchInput" placeholder="Search securely..." />
-
-          <!-- Right: Mic + Camera + AI Mode -->
           <button type="button" id="micBtn" class="inner-icon-btn" title="Voice Search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
@@ -796,9 +1004,36 @@
     <div id="meta" class="meta"></div>
     <div id="ragBox"></div>
     <div id="results"></div>
+
+    <!-- About NovaSearch Section (shown when no search query is active) -->
+    <section id="homeIntro" class="home-intro">
+      <h1>Search Smarter. Browse Safer.</h1>
+      <p class="home-subtitle">
+        NovaSearch AI combines fast hybrid search with real-time XGBoost phishing detection, AI-powered summaries, and microservice architecture.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🛡️</span>
+          <h3>Phishing Protection</h3>
+          <p>Paste any URL to run real-time XGBoost ML risk scoring and catch deceptive or high-risk domains before opening them.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">✨</span>
+          <h3>AI Mode Summaries</h3>
+          <p>Instant TF-IDF RAG summaries with cited source pills so you get clear answers without digging through dozens of links.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Cloud Microservices</h3>
+          <p>Powered by a Node.js API Gateway, Python ML Service, Upstash Redis caching, and background workers for fast responses.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- NOVAsearch Footer -->
   <footer class="novasearch-footer">
     <div class="footer-brand">NOVAsearch</div>
     <div class="footer-tagline">AI-Powered Search & Phishing Protection</div>
@@ -812,17 +1047,20 @@
       </a>
     </div>
 
-    <p class="developer-credit">
-      Developed & Maintained by Sagar Giri
-    </p>
-
+    <p class="developer-credit">Developed & Maintained by Sagar Giri</p>
     <hr class="footer-divider">
-
     <div class="footer-bottom">
       <span>© 2026 NovaSearch AI. All rights reserved.</span>
     </div>
   </footer>
 
+  <script>
+    // Hide the About section whenever a search query (?q=...) is present
+    const _homeIntro = document.getElementById("homeIntro");
+    if (_homeIntro && new URLSearchParams(window.location.search).get("q")) {
+      _homeIntro.style.display = "none";
+    }
+  </script>
   <script src="results.js"></script>
 </body>
 </html>
