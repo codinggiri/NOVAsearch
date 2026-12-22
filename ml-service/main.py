@@ -235,7 +235,7 @@ def rag_summary(q: str = Query(..., min_length=1)):
 
 @app.get("/semantic-history")
 def semantic_history(q: str = Query(..., min_length=1)):
-    matches = semantic_history_search(q=q, top_k=5)
+    matches = semantic_history_search(q, top_k=5)
     return {"query": q, "count": len(matches), "matches": matches}
 
 
