@@ -35,14 +35,18 @@ MODEL_PATH = os.path.join(os.path.dirname(__file__), "fraud_model", "fraud_model
 model = joblib.load(MODEL_PATH)
 
 # Connect to Redis
+REDIS_URL = os.getenv("REDIS_URL")
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 try:
-    cache = redis.Redis(host=REDIS_HOST, port=6379, db=0, decode_responses=True, socket_connect_timeout=2)
+    if REDIS_URL:
+        cache = redis.from_url(REDIS_URL, decode_responses=True, socket_connect_timeout=5)
+    else:
+        cache = redis.Redis(host=REDIS_HOST, port=6379, db=0, decode_responses=True, socket_connect_timeout=2)
     cache.ping()
-    print(f"Connected to Redis at {REDIS_HOST}:6379")
-except Exception:
+    print("Connected to Redis!")
+except Exception as e:
     cache = None
-    print("Redis not available — running without cache.")
+    print(f"Redis not available - running without cache. Error: {e}")
 
 TRUSTED_DOMAINS = {
     "chatgpt.com", "openai.com", "google.com", "github.com",
