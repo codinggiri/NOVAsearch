@@ -685,9 +685,9 @@ async function runSearch(q) {
   const t0 = performance.now();
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 45000); // 45s timeout
-  resultsDiv.innerHTML = "";
-  triggerDangerWebhook(q, data.results || []);
-  checkSemanticHistory(q);
+  // resultsDiv.innerHTML = "";
+  // triggerDangerWebhook(q, data.results || []);
+  // checkSemanticHistory(q);
 
   try {
     const resp = await fetch(`${API_BASE}/search?q=${encodeURIComponent(q)}`, {
