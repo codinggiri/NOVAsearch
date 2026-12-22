@@ -51,7 +51,7 @@ function goToQuery(q) {
   const clean = q.trim();
   if (!clean) return;
   saveSearchTimestamp(clean);
-  window.location.href = `results.html?q=${encodeURIComponent(clean)}`;
+  window.location.href = `index.html?q=${encodeURIComponent(clean)}`;
 }
 
 function hideSuggestions() {
